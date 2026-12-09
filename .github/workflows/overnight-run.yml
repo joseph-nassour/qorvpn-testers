@@ -18,8 +18,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          TAG=$(gh release list -R "$REPO" --limit 50 --json tagName,createdAt \
-                -q '[.[] | select(.tagName | startswith("app-"))] | sort_by(.createdAt) | last | .tagName')
+          TAG=$(gh release list -R "$REPO" --limit 50 --json tagName,publishedAt \
+                -q '[.[] | select(.tagName | startswith("app-"))] | sort_by(.publishedAt) | last | .tagName')
           URL=$(gh release view "$TAG" -R "$REPO" --json assets -q '.assets[0].url')
           echo "Newest build: $TAG ($URL)"
           gh workflow run agent-testers.yml -R "$REPO" \
