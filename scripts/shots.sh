@@ -30,6 +30,7 @@ for mode in light dark; do
   tapText "I have read"; sleep 1; shot "$mode 2 terms ticked"
   tapText "Agree and continue"; sleep 3; clear_anr; tapText "Not now"; sleep 8
   clear_anr; shot "$mode 3 home"
-  tapText "Connect"; sleep 2; tapText "OK"; sleep 0.6; shot "$mode 4 connecting"
+  tapText "Connect"; sleep 2; shot "$mode 3b vpn info"
+  tapText "Continue"; sleep 2; tapText "OK"; sleep 0.6; shot "$mode 4 connecting"
   sleep 8; clear_anr; shot "$mode 5 connected"
 done
