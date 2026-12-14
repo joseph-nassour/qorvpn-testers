@@ -32,6 +32,6 @@ for mode in light dark; do
   tapText "Consent"; sleep 6   # Google's EU/UK ad consent form (debug builds act as if in the EU)
   clear_anr; shot "$mode 3 home"
   tapText "Connect"; sleep 2; shot "$mode 3b vpn info"
-  tapText "Continue"; sleep 2; tapText "OK"; sleep 0.6; shot "$mode 4 connecting"
+  tapText "Continue" || adb shell input tap 760 1611; sleep 3; tapText "OK" || shot "$mode debug after continue"; sleep 0.6; shot "$mode 4 connecting"
   sleep 8; clear_anr; shot "$mode 5 connected"
 done
